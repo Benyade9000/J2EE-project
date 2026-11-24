@@ -1,0 +1,24 @@
+**Synthèse — travail réalisé dans `ProjetI1` au cours de cet échange** (le lien joint pointe vers `ProjetI2`) : création d’un formulaire de support technique, traitement de ses champs par une servlet et affichage d’une confirmation. Les valeurs saisies sont échappées avant affichage. Le projet peut se lancer depuis IntelliJ avec **Tomcat 11 embarqué** ; le port est attribué automatiquement pour éviter les conflits. La génération du WAR reste possible, sans y inclure les bibliothèques de Tomcat embarqué. La sauvegarde en base de données, prévue pour l’itération suivante, n’a pas été ajoutée.
+
+| Aspect | Avantages | Inconvénients |
+|---|---|---|
+| **JSP et servlet** | Séparation simple entre le formulaire et le traitement HTTP ; adapté à l’objectif de cette première itération. | La servlet construit elle-même le HTML : présentation et traitement sont couplés, ce qui complique leur évolution et les tests. |
+| **Tomcat embarqué** | Lancement direct depuis IntelliJ, sans installation séparée du serveur ; versions du serveur et dépendances maîtrisées par le projet. | L’application dépend de la configuration de Tomcat embarqué ; il faut veiller à exclure ses bibliothèques lors du déploiement sur un Tomcat externe. |
+| **Port attribué automatiquement** | Plusieurs lancements peuvent coexister sans conflit de port. | L’URL change à chaque démarrage : il faut consulter la console pour trouver le port attribué. |
+| **Pas de couche métier ni de persistance** | Architecture légère, sans composants prématurés pour cette étape. | La servlet assume directement le traitement et la réponse ; à mesure que les fonctionnalités grandissent, une couche métier et une séparation de la vue deviendront utiles. |
+
+task_complete
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+# task_complete
+
+**Itération 2 — persistance JDBC**
+
+Le formulaire transmet maintenant les sept champs de la demande à un DAO, qui les enregistre dans MySQL avec une requête préparée (`PreparedStatement`). Le script `schema.sql` crée la base `support_technique` et la table `SUPP_REQUESTS`. Le connecteur MySQL et les paramètres de connexion sont configurés. Des commandes facilitent l’initialisation (`--initialize-database`) et la vérification du nombre de demandes (`--count-support-requests`).
+
+Le fonctionnement a été vérifié sur MySQL : soumission HTTP réussie, puis lecture JDBC confirmant l’enregistrement. Le build Maven et le test du DAO passent. Les erreurs de base sont journalisées et ne produisent pas de fausse confirmation.
+
+**Avantages architecturaux :** la séparation entre le modèle, le DAO et la servlet clarifie les responsabilités ; les requêtes paramétrées réduisent le risque d’injection SQL ; la connexion JDBC est fermée proprement ; les paramètres permettent de configurer l’accès à la base sans les coder en dur.
+
+**Inconvénients :** le DAO dépend directement de JDBC et de MySQL, ce qui rend le changement de base ou les tests d’intégration plus exigeants. La configuration actuelle utilise une connexion JDBC créée pour chaque opération, sans pool de connexions. Enfin, la servlet reste responsable de la réponse HTML et de la gestion d’erreur : à mesure que l’application grandit, une couche de service et une vue séparée faciliteraient la maintenance.
