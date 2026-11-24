@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hotline - Demandes')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <section class="card">
+        <h1>Demandes de support</h1>
+
+        <p class="muted" th:if="${#lists.isEmpty(tickets)}">
+            Aucune demande pour le moment. <a th:href="@{/}">Creer la premiere</a>.
+        </p>
+
+        <table class="table" th:unless="${#lists.isEmpty(tickets)}">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Client</th>
+                <th>Sujet</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${tickets}">
+                <td th:text="${t.id}"></td>
+                <td>
+                    <span th:text="${t.clientComplet}"></span><br>
+                    <small th:text="${t.clientEmail}"></small>
+                </td>
+                <td th:text="${t.sujet}"></td>
+                <td><span class="pill" th:text="${t.statut}"></span></td>
+                <td th:text="${t.dateCreationAffichee}"></td>
+                <td><a th:href="@{/confirmation/{id}(id=${t.id})}">Detail</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

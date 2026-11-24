@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Hotline - Support technique</title>
+    <link rel="stylesheet" href="#{request.contextPath}/static/style.css"/>
+</h:head>
+<h:body>
+<header class="topbar">
+    <a class="brand" href="#{request.contextPath}/index.xhtml">Hotline &#8212; Support technique</a>
+    <nav>
+        <a href="#{request.contextPath}/index.xhtml">Nouvelle demande</a>
+        <h:form styleClass="inline-form">
+            <h:commandLink value="Demandes" action="#{supportBean.chargerListe}" styleClass="linklike"/>
+        </h:form>
+    </nav>
+</header>
+<main class="container">
+    <section class="card">
+        <h1>Signaler un probleme technique</h1>
+        <p class="muted">Renseignez votre adresse e-mail et decrivez votre probleme.
+            Si vous n'etes pas encore enregistre, un formulaire d'inscription s'affichera.</p>
+
+        <h:messages globalOnly="true" styleClass="alert" errorClass="alert"/>
+
+        <h:form id="form" styleClass="form">
+            <h:panelGrid columns="2" columnClasses="form-label,form-field" styleClass="grid">
+                <h:outputText value="#{msg.email}"/>
+                <h:panelGroup>
+                    <h:inputText id="email" value="#{supportBean.email}" maxlength="255"
+                                 styleClass="input" required="true"/>
+                    <h:message for="email" styleClass="field-error"/>
+                </h:panelGroup>
+
+                <h:outputText value="#{msg.subject}"/>
+                <h:panelGroup>
+                    <h:inputText id="sujet" value="#{supportBean.sujet}" maxlength="255"
+                                 styleClass="input" required="true"/>
+                    <h:message for="sujet" styleClass="field-error"/>
+                </h:panelGroup>
+
+                <h:outputText value="#{msg.description}"/>
+                <h:panelGroup>
+                    <h:inputTextarea id="description" value="#{supportBean.description}"
+                                     rows="6" maxlength="2000" styleClass="input" required="true"/>
+                    <h:message for="description" styleClass="field-error"/>
+                </h:panelGroup>
+            </h:panelGrid>
+
+            <h:commandButton value="#{msg.send}" action="#{supportBean.envoyer}" styleClass="btn"/>
+        </h:form>
+    </section>
+</main>
+<footer class="footer">
+    <p>Projet FAE 2026 &#8212; Iteration 4 : JSF + JPA.</p>
+</footer>
+</h:body>
+</html>

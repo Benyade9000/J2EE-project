@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hotline - Support technique')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <section class="card">
+        <h1>Signaler un probleme technique</h1>
+        <p class="muted">Renseignez votre adresse e-mail et decrivez votre probleme.
+            Si vous n'etes pas encore enregistre, un formulaire d'inscription s'affichera.</p>
+
+        <form th:action="@{/support}" th:object="${supportForm}" method="post" class="form">
+            <label for="email">Adresse e-mail</label>
+            <input id="email" type="email" maxlength="255" th:field="*{email}"
+                   placeholder="prenom.nom@exemple.fr">
+            <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+            <label for="sujet">Sujet</label>
+            <input id="sujet" type="text" maxlength="255" th:field="*{sujet}"
+                   placeholder="Ex. : connexion impossible">
+            <p class="field-error" th:if="${#fields.hasErrors('sujet')}" th:errors="*{sujet}"></p>
+
+            <label for="description">Description detaillee</label>
+            <textarea id="description" rows="6" maxlength="2000" th:field="*{description}"
+                      placeholder="Decrivez le probleme, les etapes et le message d'erreur..."></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+            <button type="submit" class="btn">Envoyer la demande</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

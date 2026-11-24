@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hotline - Inscription')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <section class="card">
+        <h1>Creer votre compte client</h1>
+        <p class="muted">L'adresse <strong th:text="${draft.email}">client@exemple.fr</strong>
+            n'est pas encore connue. Completez vos informations : la demande sera enregistree dans la foulee.</p>
+
+        <div class="summary">
+            <p><span class="label">Sujet</span> <span th:text="${draft.sujet}"></span></p>
+            <p><span class="label">Description</span> <span th:text="${draft.description}"></span></p>
+        </div>
+
+        <form th:action="@{/register}" th:object="${registerForm}" method="post" class="form">
+            <label for="prenom">Prenom</label>
+            <input id="prenom" type="text" maxlength="100" th:field="*{prenom}">
+            <p class="field-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></p>
+
+            <label for="nom">Nom</label>
+            <input id="nom" type="text" maxlength="100" th:field="*{nom}">
+            <p class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></p>
+
+            <label for="telephone">Telephone</label>
+            <input id="telephone" type="tel" maxlength="30" th:field="*{telephone}">
+            <p class="field-error" th:if="${#fields.hasErrors('telephone')}" th:errors="*{telephone}"></p>
+
+            <button type="submit" class="btn">S'inscrire et envoyer la demande</button>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

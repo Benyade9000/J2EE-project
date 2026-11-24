@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Hotline - Inscription</title>
+    <link rel="stylesheet" href="#{request.contextPath}/static/style.css"/>
+</h:head>
+<h:body>
+<header class="topbar">
+    <a class="brand" href="#{request.contextPath}/index.xhtml">Hotline &#8212; Support technique</a>
+    <nav>
+        <a href="#{request.contextPath}/index.xhtml">Nouvelle demande</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="card">
+        <h1>Creer votre compte client</h1>
+        <p class="muted">L'adresse <strong>#{supportBean.email}</strong> n'est pas encore connue.
+            Completez vos informations : la demande sera enregistree dans la foulee.</p>
+
+        <div class="summary">
+            <p><span class="label">Sujet</span> #{supportBean.sujet}</p>
+            <p><span class="label">Description</span> #{supportBean.description}</p>
+        </div>
+
+        <h:messages globalOnly="true" styleClass="alert" errorClass="alert"/>
+
+        <h:form id="form" styleClass="form">
+            <h:panelGrid columns="2" columnClasses="form-label,form-field" styleClass="grid">
+                <h:outputText value="#{msg.firstName}"/>
+                <h:panelGroup>
+                    <h:inputText id="prenom" value="#{supportBean.prenom}" maxlength="100"
+                                 styleClass="input" required="true"/>
+                    <h:message for="prenom" styleClass="field-error"/>
+                </h:panelGroup>
+
+                <h:outputText value="#{msg.lastName}"/>
+                <h:panelGroup>
+                    <h:inputText id="nom" value="#{supportBean.nom}" maxlength="100"
+                                 styleClass="input" required="true"/>
+                    <h:message for="nom" styleClass="field-error"/>
+                </h:panelGroup>
+
+                <h:outputText value="#{msg.phone}"/>
+                <h:panelGroup>
+                    <h:inputText id="telephone" value="#{supportBean.telephone}" maxlength="30"
+                                 styleClass="input" required="true"/>
+                    <h:message for="telephone" styleClass="field-error"/>
+                </h:panelGroup>
+            </h:panelGrid>
+
+            <h:commandButton value="#{msg.registerAndSend}" action="#{supportBean.inscrire}" styleClass="btn"/>
+        </h:form>
+    </section>
+</main>
+<footer class="footer">
+    <p>Projet FAE 2026 &#8212; Iteration 3 : JSF + JDBC.</p>
+</footer>
+</h:body>
+</html>

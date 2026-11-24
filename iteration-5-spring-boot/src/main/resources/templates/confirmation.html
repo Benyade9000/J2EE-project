@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hotline - Confirmation')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <section class="card success">
+        <h1>Demande enregistree</h1>
+        <p class="badge">Ticket #<span th:text="${ticket.id}">1</span> &#8212;
+            <span th:text="${ticket.statut}">OUVERT</span></p>
+        <p>Merci <strong th:text="${ticket.clientComplet}">Client</strong>,
+            votre demande a bien ete transmise au support technique.</p>
+
+        <dl class="details">
+            <dt>E-mail</dt><dd th:text="${ticket.clientEmail}"></dd>
+            <dt>Sujet</dt><dd th:text="${ticket.sujet}"></dd>
+            <dt>Description</dt><dd th:text="${ticket.description}"></dd>
+            <dt>Date</dt><dd th:text="${ticket.dateCreationAffichee}"></dd>
+        </dl>
+
+        <p>
+            <a class="btn" th:href="@{/}">Nouvelle demande</a>
+            <a class="btn secondary" th:href="@{/tickets}">Voir toutes les demandes</a>
+        </p>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

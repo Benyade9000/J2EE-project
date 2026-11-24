@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Hotline - Confirmation</title>
+    <link rel="stylesheet" href="#{request.contextPath}/static/style.css"/>
+</h:head>
+<h:body>
+<header class="topbar">
+    <a class="brand" href="#{request.contextPath}/index.xhtml">Hotline &#8212; Support technique</a>
+    <nav>
+        <a href="#{request.contextPath}/index.xhtml">Nouvelle demande</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="card success">
+        <h1>Demande enregistree</h1>
+        <h:panelGroup rendered="#{not empty supportBean.ticket}">
+            <p class="badge">Ticket ##{supportBean.ticket.id} &#8212; #{supportBean.ticket.statut}</p>
+            <p>Merci <strong>#{supportBean.ticket.clientComplet}</strong>,
+                votre demande a bien ete transmise au support technique.</p>
+
+            <dl class="details">
+                <dt>E-mail</dt><dd>#{supportBean.ticket.clientEmail}</dd>
+                <dt>Sujet</dt><dd>#{supportBean.ticket.sujet}</dd>
+                <dt>Description</dt><dd>#{supportBean.ticket.description}</dd>
+                <dt>Date</dt><dd>#{supportBean.ticket.dateCreationAffichee}</dd>
+            </dl>
+            <h:form>
+                <h:commandButton value="Nouvelle demande" action="#{supportBean.recommencer}" styleClass="btn"/>
+                <h:commandButton value="Voir toutes les demandes" action="#{supportBean.chargerListe}"
+                                 styleClass="btn secondary" immediate="true"/>
+            </h:form>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{empty supportBean.ticket}">
+            <div class="alert">Aucune demande a afficher.</div>
+            <p><a class="btn" href="#{request.contextPath}/index.xhtml">Retour au formulaire</a></p>
+        </h:panelGroup>
+    </section>
+</main>
+<footer class="footer">
+    <p>Projet FAE 2026 &#8212; Iteration 3 : JSF + JDBC.</p>
+</footer>
+</h:body>
+</html>

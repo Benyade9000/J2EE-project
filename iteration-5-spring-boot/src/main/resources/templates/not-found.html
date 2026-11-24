@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hotline - Demande introuvable')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <section class="card">
+        <h1>Demande introuvable</h1>
+        <div class="alert" role="alert" th:text="${error}">Demande introuvable.</div>
+        <p>
+            <a class="btn" th:href="@{/}">Retour au formulaire</a>
+            <a class="btn secondary" th:href="@{/tickets}">Voir les demandes</a>
+        </p>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
